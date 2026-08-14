@@ -1,0 +1,4 @@
+CreateThread(function() Wait(5000);TriggerServerEvent('vorp_diseases:server:ready') while true do Wait(Config.Infection.ProximityCheckSeconds*1000) local targets={} for _,p in ipairs(GetActivePlayers()) do if p~=PlayerId() then targets[#targets+1]=GetPlayerServerId(p) end end TriggerServerEvent('vorp_diseases:server:proximityReport',targets) end end)
+RegisterNetEvent('vorp_diseases:client:health',function()
+  if #VDSymptoms.Diseases==0 then return VDNotify.Show(VDUtils.L('healthy')) end local worst=0;local signs={} for _,d in ipairs(VDSymptoms.Diseases) do worst=math.max(worst,d.stage or 0);for k,v in pairs(d.symptoms or {}) do if v then signs[k]=true end end end local list={} for k in pairs(signs) do list[#list+1]=k end VDNotify.Show(('%s — severity %d; %s'):format(VDUtils.L('health_title'),worst,table.concat(list,', ')))
+end)
